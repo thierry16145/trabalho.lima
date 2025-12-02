@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Gerenciar Estoque</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+<script defer src="script.js"></script>
+</head>
+<body class="bg-gray-900 text-white min-h-screen">
+<nav class="bg-gray-800 p-4 flex items-center justify-between">
+  <div class="text-2xl font-bold">📦 EstoquePro</div>
+  <div class="space-x-3 hidden md:block">
+    <a href="dashboard.html" class="px-3 py-1 rounded hover:bg-gray-700">Dashboard</a>
+    <a href="cadastro.html" class="px-3 py-1 rounded hover:bg-gray-700">Cadastrar</a>
+    <a href="estoque.html" class="px-3 py-1 rounded bg-gray-700">Estoque</a>
+  </div>
+</nav>
+<main class="p-6 max-w-6xl mx-auto">
+  <h1 class="text-2xl font-bold mb-4">Gerenciar Estoque</h1>
+  <div class="bg-gray-800 p-6 rounded-xl shadow">
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-4">
+      <div class="flex items-center gap-3">
+        <input id="search" class="px-3 py-2 rounded bg-gray-700 border border-gray-600 w-72 focus:outline-none" placeholder="Buscar por nome, categoria ou unidade">
+        <button onclick="renderEstoque()" class="px-4 py-2 bg-blue-600 rounded font-semibold hover:bg-blue-700">Buscar</button>
+      </div>
+      <a href="cadastro.html" class="px-4 py-2 bg-green-600 rounded font-semibold hover:bg-green-700">Novo Produto</a>
+    </div>
+    <div class="overflow-x-auto">
+      <table class="min-w-full border-collapse">
+        <thead>
+          <tr class="bg-gray-700 text-left">
+            <th class="px-4 py-2">Nome</th>
+            <th class="px-4 py-2">Categoria</th>
+            <th class="px-4 py-2 text-center">Quantidade</th>
+            <th class="px-4 py-2 text-center">Peso/Volume</th>
+            <th class="px-4 py-2 text-right">Preço</th>
+            <th class="px-4 py-2 text-center">Ações</th>
+          </tr>
+        </thead>
+        <tbody id="prodList" class="divide-y divide-gray-700"></tbody>
+      </table>
+    </div>
+    <p class="mt-4 text-sm opacity-70">Produtos com quantidade ≤ 5 aparecem destacados.</p>
+  </div>
+</main>
+<footer class="text-cent
